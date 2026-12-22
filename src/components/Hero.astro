@@ -1,0 +1,52 @@
+---
+import { ArrowRight } from 'lucide-react';
+---
+<main class="
+      grid grid-cols-[845fr_839fr] gap-[calc(110*var(--u))] mt-[calc(118*var(--u))] ms-[calc(91*var(--u))]
+      me-[calc(35*var(--u))] home-mobile:flex home-mobile:flex-col home-mobile:gap-3 home-mobile:mx-6
+      home-mobile:mt-5 home-mobile:mb-6
+    " id="home" aria-labelledby="hero-title">
+  <div class="
+      relative h-[calc(829*var(--u))] overflow-clip home-mobile:w-[min(100%,410px)]
+      home-mobile:h-[clamp(160px,25dvh,280px)] home-mobile:mx-auto home-mobile:[--u:min(0.1vw,0.03dvh)]
+    ">
+    <div class="absolute rounded-full blur-[calc(65*var(--u))] left-[7%] top-[15%] w-[83%] h-[109%] bg-[#34484e] opacity-65" aria-hidden="true"></div>
+    <div class="absolute rounded-full blur-[calc(65*var(--u))] left-[17%] top-[22%] w-[62%] h-[88%] bg-[#131313]" aria-hidden="true"></div>
+    <img class="
+      absolute w-[calc(603*var(--u))] h-[calc(778*var(--u))] max-w-none left-[calc(120.5*var(--u))]
+      top-[calc(-17.5*var(--u))] rotate-[-24.54deg] object-bottom
+    " src="/images/winter.png" alt="Winter 金旼炡" width="768" height="1024" fetchpriority="high" />
+  </div>
+  <div class="min-w-0 pt-[calc(17*var(--u))] home-mobile:pt-0">
+    <h1 id="hero-title" class="
+      m-0 font-impact text-[clamp(3.75rem,calc(150*var(--u)),9.375rem)] leading-[1.066667] font-normal
+      tracking-[calc(60*var(--u))] [&_span]:block home-mobile:text-[clamp(3rem,1.25rem+7.5vw,5.5rem)]
+      home-mobile:tracking-[0.22em] home-mobile:leading-[1.08]
+    "><span>WESLEY</span><span>CHEN</span></h1>
+    <p class="
+      max-w-[calc(593*var(--u))] mt-[calc(19*var(--u))] font-inter
+      text-[clamp(0.875rem,calc(24*var(--u)),1.5rem)] leading-[1.2] font-normal text-[#d4d2d2]
+      home-mobile:max-w-xl home-mobile:mt-3.5 home-mobile:text-sm home-mobile:leading-[1.45]
+    ">大家好我是一個對未來非常焦慮的118特選生，性格過動外向，做過網頁開發，並在機器學習越走越歪<br />求大佬指條明路</p>
+    <a class="
+      inline-flex items-center justify-center gap-[calc(10*var(--u))] min-h-11 h-[calc(58*var(--u))]
+      mt-[calc(29*var(--u))] px-[calc(24*var(--u))] border border-white/38 rounded-[calc(20*var(--u))]
+      bg-white/8 backdrop-blur-[18.2px]
+      shadow-[inset_3.7px_3.25px_11.6px_rgb(255_255_255/14%),inset_2.4px_2.13px_5.8px_rgb(255_255_255/14%)]
+      font-impact text-[clamp(0.875rem,calc(24*var(--u)),1.5rem)] leading-none font-normal hover:bg-white/16
+      home-mobile:mt-3.5 home-mobile:rounded-[14px] home-mobile:px-5 home-mobile:py-3 home-mobile:text-lg
+      home-mobile:leading-none home-mobile:gap-2.5
+    " href="#">ABOUT <ArrowRight className="size-[calc(32*var(--u))] min-w-5 min-h-5" aria-hidden="true" /></a>
+    <blockquote class="
+      relative w-[calc(739*var(--u))] max-w-full mt-[calc(81*var(--u))] py-[calc(18*var(--u))]
+      px-[calc(21*var(--u))] home-mobile:w-full home-mobile:mt-5 home-mobile:py-3 home-mobile:px-4
+    ">
+      <img class="absolute w-[calc(41.143*var(--u))] h-[calc(36*var(--u))] left-0 bottom-0 rotate-180 home-mobile:w-[22px] home-mobile:h-auto" src="/images/quote-start.svg" alt="" width="42" height="36" />
+      <p class="
+      m-0 text-center font-bakudai text-[clamp(1.125rem,calc(40*var(--u)),2.5rem)] leading-none font-medium
+      home-mobile:text-[clamp(1.125rem,0.8rem+1.4vw,1.5rem)] home-mobile:leading-[1.2]
+    ">一直喜歡金旼炡吧，喜歡旼炡到死吧，先背叛的是小狗喔</p>
+      <img class="absolute w-[calc(41.143*var(--u))] h-[calc(36*var(--u))] right-0 top-0 home-mobile:w-[22px] home-mobile:h-auto" src="/images/quote-end.svg" alt="" width="42" height="36" />
+    </blockquote>
+  </div>
+</main>
