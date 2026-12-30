@@ -7,10 +7,17 @@ const { position } = Astro.props;
 <div class={`snowbank snowbank--${position}`} aria-hidden="true">
   <!-- irregular lumps; mass fills downward, so the bottom variant flips it to sit on the floor -->
   <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+    <defs>
+      <!-- mass fades toward the section interior so the bank's bottom never reads as a straight edge -->
+      <linearGradient id={`bank-fill-${position}`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+        <stop offset="55%" stop-color="#ffffff" stop-opacity="0.88" />
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+      </linearGradient>
+    </defs>
     <path
       d="M0 90 L0 50 Q70 22 140 44 Q210 62 285 38 Q350 20 425 42 Q500 64 585 40 Q650 22 735 46 Q815 66 895 42 Q960 24 1045 46 Q1120 66 1200 40 Q1275 20 1355 44 Q1405 58 1440 48 L1440 90 Z"
-      fill="#ffffff"
-      fill-opacity="0.85"
+      fill={`url(#bank-fill-${position})`}
     />
     <path
       d="M0 50 Q70 22 140 44 Q210 62 285 38 Q350 20 425 42 Q500 64 585 40 Q650 22 735 46 Q815 66 895 42 Q960 24 1045 46 Q1120 66 1200 40 Q1275 20 1355 44 Q1405 58 1440 48"

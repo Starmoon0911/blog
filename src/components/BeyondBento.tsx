@@ -148,7 +148,7 @@ function SnowCap({ variant }: { variant: "left" | "right" }) {
       aria-hidden="true"
       viewBox="0 0 100 8"
       preserveAspectRatio="none"
-      className="pointer-events-none absolute -top-[9px] left-3 right-3 z-20 hidden h-[12px] transition-[translate] duration-500 ease-out sm:block lg:group-hover/bento:-translate-y-1.5"
+      className="pointer-events-none absolute -top-[9px] left-3 z-20 hidden h-[12px] w-[calc(100%-1.5rem)] transition-[translate] duration-500 ease-out sm:block lg:group-hover/bento:-translate-y-1.5"
     >
       <path d={mass} fill="#ffffff" fillOpacity="0.95" />
       {shadows.map((s) => (
