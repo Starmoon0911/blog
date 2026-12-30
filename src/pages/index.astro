@@ -3,6 +3,7 @@ import Beyond from "@components/Beyond.astro";
 import CornerTape from "@components/CornerTape.astro";
 import Header from "@components/Header.astro";
 import Hero from "@components/Hero.astro";
+import FrostEdge from "@components/FrostEdge.astro";
 import Layout from "@layouts/Layout.astro";
 ---
 <Layout title="Wesley Chen">
@@ -13,6 +14,7 @@ import Layout from "@layouts/Layout.astro";
       <div class="hero-glow hero-glow-teal absolute left-[30%] top-[clamp(14px,1.823vw,35px)] aspect-[4/1] w-[min(30vw,575px)] rounded-[50%] bg-[#40879a] opacity-60 blur-[clamp(15px,3.39vw,65px)]"></div>
     </div>
     <div class="pointer-events-none absolute top-52 left-1/2 -z-1 -translate-x-1/2 whitespace-nowrap font-bruno text-[140px] leading-[1.207] font-normal tracking-[25px] text-transparent [-webkit-text-stroke:3px_rgb(255_255_255/5%)] lg:top-64 lg:text-[200px] lg:tracking-[50px] 2xl:top-[269px] 2xl:text-[300px] 2xl:tracking-[75px] 2xl:[-webkit-text-stroke:5px_rgb(255_255_255/5%)]" aria-hidden="true">WINTER</div>
+    <FrostEdge />
     <CornerTape />
     <div class="relative mx-auto w-full max-w-[1920px] pt-4 lg:pt-8">
       <Header />

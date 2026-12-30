@@ -60,10 +60,9 @@ Chosen: 1. 2 risks the restrained look at section scale; 3 contradicts the physi
 
 ### Frost boundary (`src/components/FrostEdge.astro`)
 
-- An absolutely-positioned band straddling the top edge of `.beyond`, roughly `clamp(140px, 14vw, 260px)` tall, extending above the section edge into the dark hero (negative `top`), full-bleed.
-- Two stacked SVG bands for depth: a back band (cool translucent blue-white, larger soft lobes) and a front band (white crystalline edge with icicle spikes and small detached crystal shards above it). Both use `preserveAspectRatio="none"` with deliberately shallow spikes so horizontal stretching stays safe; each path hand-authored once around a 1440×260 viewBox.
-- The front band carries an icicle row (5-9 spikes, varied 12-40px depth) along its underside; small scattered 6-arm crystal speckles sit above it over the dark hero.
-- Scroll: `view()` timeline on the band, keyframes animate `mask-image: linear-gradient(...)` from covering ~35% (bottom) to 100%, plus a small `translateY` (12-18px), `animation-range: entry 0% entry 55%`. Static end-state = fully revealed, so unsupported browsers show complete frost.
+- Mounted inside the hero wrapper (`index.astro`), not inside `.beyond` (whose `overflow-clip` would cut off anything crossing the seam): `position: absolute; bottom: 0; width: 100%; height: clamp(190px, 16vw, 300px)`, `z-index: 0`, placed before the content column in tree order — paints above the hero background/glow/wordmark (negative z) but below hero imagery and text (positioned later in tree order or with explicit `z-2`). The band's bottom edge sits below the seam (`.beyond`'s overlap region), so the fill below the ice line is hidden by the section itself.
+- Two stacked SVG bands for depth: a back band (cool translucent blue-white, larger soft lobes) and a front band (white crystalline edge with tapered crystal spikes and small detached crystal shards above it). Both use `preserveAspectRatio="none"` with deliberately shallow spikes so horizontal stretching stays safe; each path hand-authored once around a 1440×260 viewBox.
+- Scroll reveal: the band's own `view()` (`--beyond-view` is not in scope from the hero wrapper), keyframes animate `clip-path` bottom-up plus a small `translateY` (16px), `animation-range: cover 0% cover 70%` — frost is already ~25% rimmed on the dark hero at page load and creeps fully up while the seam moves through the lower half of the viewport, the end-state timing the spec targets. Static end-state (no timeline support / reduced motion) = fully revealed.
 - `.beyond` loses `rounded-t-*`; keep the existing `-mt-6 sm:-mt-9 lg:-mt-12` so the frost band fully covers the seam.
 
 ### Snowmen (`src/components/Snowman.astro`, used twice)

@@ -1,0 +1,136 @@
+---
+---
+<div class="frost-edge" aria-hidden="true">
+  <!-- back band: translucent lobe swell, offset phase from the front crystalline edge -->
+  <svg data-frost-back viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="frost-back-fill" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#cfeaf8" stop-opacity="0.5" />
+        <stop offset="1" stop-color="#e8f6ff" stop-opacity="0.85" />
+      </linearGradient>
+    </defs>
+    <path
+      d="M0 260 L0 165 Q90 118 180 150 Q260 178 350 138 Q445 112 530 152 Q615 182 710 144 Q800 116 900 154 Q990 182 1090 146 Q1180 114 1270 150 Q1350 176 1440 152 L1440 260 Z"
+      fill="url(#frost-back-fill)"
+    />
+  </svg>
+
+  <!-- front band: white crystalline edge with sharp crystals and tapered icicle spikes -->
+  <svg data-frost-front viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+    <path
+      d="M0 260 L0 172 Q40 160 70 166 L118 150 L130 118 L141 154 L170 164
+         Q225 186 285 162 L368 138 L379 158 L390 162 Q465 188 545 160
+         L605 150 L616 110 L626 154 L655 162 Q720 184 785 158 L855 146
+         L915 124 L925 158 L955 164 Q1015 186 1085 162 L1178 150
+         L1188 116 L1199 156 L1235 164 Q1290 182 1345 160 L1400 148
+         L1409 128 L1418 154 L1440 160 L1440 260 Z"
+      fill="#f6fbff"
+      fill-opacity="0.94"
+    />
+    <path
+      d="M0 172 Q40 160 70 166 L118 150 L130 118 L141 154 L170 164
+         Q225 186 285 162 L368 138 L379 158 L390 162 Q465 188 545 160
+         L605 150 L616 110 L626 154 L655 162 Q720 184 785 158 L855 146
+         L915 124 L925 158 L955 164 Q1015 186 1085 162 L1178 150
+         L1188 116 L1199 156 L1235 164 Q1290 182 1345 160 L1400 148
+         L1409 128 L1418 154 L1440 160"
+      fill="none"
+      stroke="#e8f6ff"
+      stroke-width="1.6"
+      stroke-opacity="0.9"
+    />
+
+    <!-- detached crystal shards floating above the edge line -->
+    <g fill="#ffffff" opacity="0.7">
+      <polygon points="88,64 96,69 96,79 88,84 80,79 80,69" transform="rotate(14 88 74)" />
+      <polygon points="238,96 244,100 244,107 238,111 232,107 232,100" transform="rotate(-10 238 103)" />
+      <polygon points="408,72 414,76 414,83 408,87 402,83 402,76" transform="rotate(8 408 79)" />
+      <polygon points="560,102 565,105 565,111 560,114 555,111 555,105" />
+      <polygon points="724,70 731,74 731,82 724,86 717,82 717,74" transform="rotate(-16 724 78)" />
+      <polygon points="862,94 868,98 868,105 862,109 856,105 856,98" transform="rotate(6 862 101)" />
+      <polygon points="1024,76 1031,80 1031,88 1024,92 1017,88 1017,80" transform="rotate(11 1024 84)" />
+      <polygon points="1160,100 1165,103 1165,109 1160,112 1155,109 1155,103" />
+      <polygon points="1322,68 1329,73 1329,81 1322,86 1315,81 1315,73" transform="rotate(-7 1322 77)" />
+      <polygon points="1420,106 1425,109 1425,115 1420,118 1415,115 1415,109" />
+    </g>
+    <g fill="#bfe6f7" opacity="0.5">
+      <polygon points="168,108 173,111 173,117 168,120 163,117 163,111" transform="rotate(18 168 114)" />
+      <polygon points="486,96 491,99 491,105 486,108 481,105 481,99" />
+      <polygon points="798,112 803,115 803,121 798,124 793,121 793,115" transform="rotate(-12 798 118)" />
+      <polygon points="1110,92 1115,95 1115,101 1110,104 1105,101 1105,95" transform="rotate(9 1110 98)" />
+    </g>
+  </svg>
+</div>
+
+<style>
+  /* Mounted inside the hero wrapper: bottom edge sits at the wrapper's bottom,
+     so the band straddles the hero/section seam (.beyond's overlap is covered
+     from behind by .beyond's own paint). */
+  .frost-edge {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: clamp(190px, 16vw, 300px);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .frost-edge svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @media (prefers-reduced-motion: no-preference) {
+      .frost-edge {
+        animation: frost-reveal linear both;
+        animation-timeline: view();
+        animation-range: cover 0% cover 70%;
+      }
+
+      [data-frost-back] {
+        animation: frost-drift-back linear both;
+        animation-timeline: view();
+      }
+
+      [data-frost-front] {
+        animation: frost-drift-front linear both;
+        animation-timeline: view();
+      }
+    }
+  }
+
+  /* clip grows upward from the section edge, so frost creeps into the hero */
+  @keyframes frost-reveal {
+    from {
+      clip-path: inset(100% 0 0 0);
+      transform: translate3d(0, 16px, 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+      transform: none;
+    }
+  }
+
+  @keyframes frost-drift-back {
+    from {
+      transform: translate3d(0, -14px, 0);
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  @keyframes frost-drift-front {
+    from {
+      transform: translate3d(0, -8px, 0);
+    }
+    to {
+      transform: none;
+    }
+  }
+</style>
