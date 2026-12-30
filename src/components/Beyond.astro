@@ -1,5 +1,6 @@
 ---
 import BeyondBento from "@components/BeyondBento";
+import GiantSnowflakes from "@components/GiantSnowflakes.astro";
 ---
 <section
   id="beyond"
@@ -9,6 +10,7 @@ import BeyondBento from "@components/BeyondBento";
   <div class="beyond-orb beyond-orb--one" aria-hidden="true"></div>
   <div class="beyond-orb beyond-orb--two" aria-hidden="true"></div>
   <div class="beyond-orb beyond-orb--three" aria-hidden="true"></div>
+  <GiantSnowflakes />
 
   <div class="relative z-[2] mx-auto w-full max-w-[1560px] px-5 pt-20 pb-20 sm:px-8 sm:pt-28 sm:pb-24 lg:px-10 lg:pt-32 lg:pb-28 xl:px-12 xl:pt-40 xl:pb-36">
     <header class="grid gap-7 lg:grid-cols-12 lg:items-end lg:gap-8">
@@ -133,6 +135,27 @@ import BeyondBento from "@components/BeyondBento";
         will-change: transform;
       }
 
+      [data-snowflake="one"] {
+        --beyond-timeline: --beyond-view;
+        animation: snowflake-one linear both;
+        animation-timeline: var(--beyond-timeline);
+        will-change: transform;
+      }
+
+      [data-snowflake="two"] {
+        --beyond-timeline: --beyond-view;
+        animation: snowflake-two linear both;
+        animation-timeline: var(--beyond-timeline);
+        will-change: transform;
+      }
+
+      [data-snowflake="three"] {
+        --beyond-timeline: --beyond-view;
+        animation: snowflake-three linear both;
+        animation-timeline: var(--beyond-timeline);
+        will-change: transform;
+      }
+
       .beyond-heading,
       .beyond-lede {
         --beyond-timeline: view();
@@ -182,6 +205,33 @@ import BeyondBento from "@components/BeyondBento";
     to {
       opacity: 1;
       transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes snowflake-one {
+    from {
+      transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    to {
+      transform: translate3d(-3.5%, 3%, 0) rotate(80deg);
+    }
+  }
+
+  @keyframes snowflake-two {
+    from {
+      transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    to {
+      transform: translate3d(2%, 4%, 0) rotate(-110deg);
+    }
+  }
+
+  @keyframes snowflake-three {
+    from {
+      transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    to {
+      transform: translate3d(-2%, -3%, 0) rotate(60deg);
     }
   }
 

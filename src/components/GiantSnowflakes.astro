@@ -1,0 +1,135 @@
+---
+---
+<div class="snow-flakes">
+  <!-- 6-fold plates: straight needles with sidebars, joined by an outer hex ring -->
+  <svg data-snowflake="one" viewBox="0 0 120 120" aria-hidden="true">
+    <defs>
+      <g id="sf-plate-arm" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <line x1="60" y1="60" x2="60" y2="11" />
+        <line x1="52.5" y1="23" x2="67.5" y2="23" />
+        <line x1="54.8" y1="34" x2="65.2" y2="34" />
+        <line x1="56.6" y1="45" x2="63.4" y2="45" />
+      </g>
+    </defs>
+    <g stroke="currentColor" stroke-width="1.8">
+      <polygon points="60,10 103.3,35 103.3,85 60,110 16.7,85 16.7,35" fill="none" />
+    </g>
+    <use href="#sf-plate-arm" />
+    <use href="#sf-plate-arm" transform="rotate(60 60 60)" />
+    <use href="#sf-plate-arm" transform="rotate(120 60 60)" />
+    <use href="#sf-plate-arm" transform="rotate(180 60 60)" />
+    <use href="#sf-plate-arm" transform="rotate(240 60 60)" />
+    <use href="#sf-plate-arm" transform="rotate(300 60 60)" />
+  </svg>
+
+  <!-- long needles with short in-between spokes -->
+  <svg data-snowflake="two" viewBox="0 0 120 120" aria-hidden="true">
+    <defs>
+      <g id="sf-needle-arm" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+        <line x1="60" y1="60" x2="60" y2="7" />
+      </g>
+      <g id="sf-short-arm" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="60" y1="60" x2="60" y2="24" />
+        <line x1="56.5" y1="31" x2="63.5" y2="31" />
+      </g>
+    </defs>
+    <circle cx="60" cy="60" r="5" fill="none" stroke="currentColor" stroke-width="2.4" />
+    <use href="#sf-needle-arm" />
+    <use href="#sf-needle-arm" transform="rotate(60 60 60)" />
+    <use href="#sf-needle-arm" transform="rotate(120 60 60)" />
+    <use href="#sf-needle-arm" transform="rotate(180 60 60)" />
+    <use href="#sf-needle-arm" transform="rotate(240 60 60)" />
+    <use href="#sf-needle-arm" transform="rotate(300 60 60)" />
+    <use href="#sf-short-arm" transform="rotate(30 60 60)" />
+    <use href="#sf-short-arm" transform="rotate(90 60 60)" />
+    <use href="#sf-short-arm" transform="rotate(150 60 60)" />
+    <use href="#sf-short-arm" transform="rotate(210 60 60)" />
+    <use href="#sf-short-arm" transform="rotate(270 60 60)" />
+    <use href="#sf-short-arm" transform="rotate(330 60 60)" />
+  </svg>
+
+  <!-- forked arms with an inner hex ring -->
+  <svg data-snowflake="three" viewBox="0 0 120 120" aria-hidden="true">
+    <defs>
+      <g id="sf-fork-arm" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none">
+        <line x1="60" y1="60" x2="60" y2="24" />
+        <path d="M60 24 L51.5 12.5 M60 24 L68.5 12.5" />
+        <path d="M60 33 L55.5 26 M60 33 L64.5 26" />
+        <line x1="56" y1="44" x2="64" y2="44" />
+      </g>
+    </defs>
+    <polygon points="60,34 82.6,47 82.6,73 60,86 37.4,73 37.4,47" fill="none" stroke="currentColor" stroke-width="2" />
+    <use href="#sf-fork-arm" />
+    <use href="#sf-fork-arm" transform="rotate(60 60 60)" />
+    <use href="#sf-fork-arm" transform="rotate(120 60 60)" />
+    <use href="#sf-fork-arm" transform="rotate(180 60 60)" />
+    <use href="#sf-fork-arm" transform="rotate(240 60 60)" />
+    <use href="#sf-fork-arm" transform="rotate(300 60 60)" />
+  </svg>
+</div>
+
+<style>
+  .snow-flakes {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .snow-flakes svg {
+    position: absolute;
+    height: auto;
+  }
+
+  [data-snowflake="one"] {
+    top: 6%;
+    left: 2%;
+    width: clamp(180px, 14vw, 260px);
+    opacity: 0.05;
+    filter: blur(1.5px);
+    color: #ffffff;
+  }
+
+  [data-snowflake="two"] {
+    top: 38%;
+    right: -6%;
+    width: clamp(260px, 20vw, 380px);
+    opacity: 0.08;
+    filter: blur(2px);
+    color: #bfe6f7;
+  }
+
+  [data-snowflake="three"] {
+    bottom: -8%;
+    left: -4%;
+    width: clamp(300px, 22vw, 420px);
+    opacity: 0.13;
+    filter: blur(3px);
+    color: #ffffff;
+  }
+
+  @media (max-width: 1023px) {
+    [data-snowflake="three"] {
+      display: none;
+    }
+
+    [data-snowflake="one"] {
+      width: clamp(126px, 10vw, 180px);
+    }
+
+    [data-snowflake="two"] {
+      width: clamp(182px, 14vw, 266px);
+    }
+  }
+
+  @media (max-width: 639px) {
+    [data-snowflake="one"] {
+      width: clamp(108px, 60vw, 126px);
+    }
+
+    [data-snowflake="two"] {
+      width: clamp(156px, 72vw, 182px);
+      right: -14%;
+    }
+  }
+</style>
