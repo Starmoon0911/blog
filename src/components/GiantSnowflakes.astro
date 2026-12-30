@@ -132,4 +132,55 @@
       right: -14%;
     }
   }
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @media (prefers-reduced-motion: no-preference) {
+      .snow-flakes [data-snowflake="one"] {
+        --beyond-timeline: --beyond-view;
+        animation: snowflake-one linear both;
+        animation-timeline: var(--beyond-timeline);
+        will-change: transform;
+      }
+
+      .snow-flakes [data-snowflake="two"] {
+        --beyond-timeline: --beyond-view;
+        animation: snowflake-two linear both;
+        animation-timeline: var(--beyond-timeline);
+        will-change: transform;
+      }
+
+      .snow-flakes [data-snowflake="three"] {
+        --beyond-timeline: --beyond-view;
+        animation: snowflake-three linear both;
+        animation-timeline: var(--beyond-timeline);
+        will-change: transform;
+      }
+    }
+  }
+
+  @keyframes snowflake-one {
+    from {
+      transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    to {
+      transform: translate3d(-3.5%, 3%, 0) rotate(80deg);
+    }
+  }
+
+  @keyframes snowflake-two {
+    from {
+      transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    to {
+      transform: translate3d(2%, 4%, 0) rotate(-110deg);
+    }
+  }
+
+  @keyframes snowflake-three {
+    from {
+      transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    to {
+      transform: translate3d(-2%, -3%, 0) rotate(60deg);
+    }
+  }
 </style>

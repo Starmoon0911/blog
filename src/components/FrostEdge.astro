@@ -87,19 +87,22 @@
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
     @media (prefers-reduced-motion: no-preference) {
       .frost-edge {
+        --frost-timeline: view();
         animation: frost-reveal linear both;
-        animation-timeline: view();
+        animation-timeline: var(--frost-timeline);
         animation-range: cover 0% cover 70%;
       }
 
       [data-frost-back] {
+        --frost-timeline: view();
         animation: frost-drift-back linear both;
-        animation-timeline: view();
+        animation-timeline: var(--frost-timeline);
       }
 
       [data-frost-front] {
+        --frost-timeline: view();
         animation: frost-drift-front linear both;
-        animation-timeline: view();
+        animation-timeline: var(--frost-timeline);
       }
     }
   }

@@ -1,0 +1,131 @@
+---
+interface Props {
+  variant: "left" | "right";
+  class?: string;
+}
+const { variant, class: extraClass } = Astro.props;
+// left faces left, right faces right: mirror the asymmetric arms and scarf
+const mirror = variant === "left" ? "translate(120, 0) scale(-1, 1)" : undefined;
+---
+<div class:list={["snowman", `snowman--${variant}`, extraClass]} aria-hidden="true">
+  <svg viewBox="0 0 120 140">
+    <g transform={mirror}>
+      <!-- grounding shadow -->
+      <ellipse cx="60" cy="133" rx="36" ry="7" fill="#2c4a5c" fill-opacity="0.12" />
+      <!-- body: three squashed stack, cool side shadows for volume -->
+      <ellipse cx="60" cy="107" rx="27" ry="25" fill="#ffffff" />
+      <ellipse cx="44" cy="105" rx="10" ry="20" fill="#cfe6f2" fill-opacity="0.45" />
+      <ellipse cx="59" cy="73" rx="19" ry="18" fill="#ffffff" />
+      <ellipse cx="49" cy="72" rx="6.5" ry="13" fill="#cfe6f2" fill-opacity="0.4" />
+      <circle cx="59" cy="43" r="13" fill="#ffffff" />
+      <ellipse cx="51" cy="43" rx="4.5" ry="9" fill="#cfe6f2" fill-opacity="0.35" />
+      <!-- twig arms -->
+      <g fill="none" stroke="#7c5a49" stroke-width="2.2" stroke-linecap="round">
+        <path d="M41 69 L16 60 M24 62.5 L16 51 M25 62 L15 65" />
+        <path d="M76 66 L98 55 M93 58 L100 48 M94 57.5 L101 61" />
+      </g>
+      <!-- scarf: one band + tail, ties into the section accent -->
+      <path d="M46 52 C54 57 66 57 72 52 L72.5 58.5 C66 63.5 54 63.5 46 58.5 Z" fill="#1f6787" />
+      <path d="M63 60 C66 65 66.5 71 65.5 76 L60.5 75 C61.5 70 60.5 65 58.5 62 Z" fill="#1f6787" />
+      <!-- face: ink dots, brand-adjacent -->
+      <circle cx="54.5" cy="41" r="1.7" fill="#102431" />
+      <circle cx="62.5" cy="41" r="1.7" fill="#102431" />
+      <circle cx="56.5" cy="46.5" r="1.2" fill="#102431" />
+      <circle cx="59.5" cy="47.6" r="1.2" fill="#102431" />
+      <circle cx="62.5" cy="46.5" r="1.2" fill="#102431" />
+      <!-- local snow mound fusing the base into the ground -->
+      <ellipse cx="40" cy="128" rx="18" ry="8" fill="#ffffff" />
+      <ellipse cx="78" cy="129" rx="16" ry="7" fill="#ffffff" />
+      <ellipse cx="58" cy="131" rx="20" ry="7" fill="#ffffff" />
+    </g>
+  </svg>
+</div>
+
+<style>
+  .snowman {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* left rides the section margin at upper third; right sits in the bottom bank, lg+ only */
+  .snowman--left {
+    left: clamp(6px, 1vw, 24px);
+    top: 36%;
+  }
+
+  .snowman--right {
+    right: clamp(6px, 1vw, 24px);
+    bottom: clamp(26px, 3vw, 50px);
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .snowman--right {
+      display: block;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .snowman--left {
+      display: none;
+    }
+  }
+
+  .snowman svg {
+    width: clamp(68px, 5.5vw, 108px);
+    height: auto;
+    display: block;
+  }
+
+  @media (max-width: 1023px) {
+    .snowman svg {
+      width: clamp(46px, 6.5vw, 76px);
+    }
+  }
+
+  /* float is time-based (never competes with scroll); tilt rides the section timeline */
+  @media (prefers-reduced-motion: no-preference) {
+    .snowman {
+      animation: snowman-float 8.5s ease-in-out infinite;
+    }
+
+    .snowman--right {
+      animation-duration: 10s;
+      animation-delay: -3.2s;
+    }
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @media (prefers-reduced-motion: no-preference) {
+      .snowman {
+        --beyond-timeline: --beyond-view;
+        animation:
+          snowman-float 8.5s ease-in-out infinite,
+          snowman-tilt linear both;
+        animation-timeline: auto, var(--beyond-timeline);
+        will-change: rotate;
+      }
+
+      .snowman--right {
+        animation-duration: 10s, auto;
+        animation-delay: -3.2s, 0s;
+      }
+    }
+  }
+
+  @keyframes snowman-float {
+    50% {
+      translate: 0 -4px;
+    }
+  }
+
+  @keyframes snowman-tilt {
+    from {
+      rotate: -1.3deg;
+    }
+    to {
+      rotate: 1.3deg;
+    }
+  }
+</style>
