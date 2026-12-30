@@ -127,13 +127,52 @@ function Reveal({
 
 const cardPadding = "p-[clamp(22px,2.1vw,34px)]";
 
+// one-sided resting-snow lumps; `left` crowds mass to the left third, `right` to the right
+function SnowCap({ variant }: { variant: "left" | "right" }) {
+  const mass =
+    variant === "left"
+      ? "M1 8 C3 3.5 9 1.8 16 2.6 C22 3.3 26 5 30 4.2 C35 3.3 40 5.5 45 8 Z M56 8 C59 6.2 64 5.8 69 7.4 C70 7.7 71 8 72 8 Z M79 8 C81 7.2 83 7.4 85 8 Z"
+      : "M16 8 C17 8 18 7.8 19.5 7.6 C24 6.9 28 6.8 31 8 Z M52 8 C55 6 58 4.2 63 3.6 C69 2.9 73 4.5 77 5.6 C83 7 90 7 95 8 Z";
+  const shadows =
+    variant === "left"
+      ? [
+          { cx: 13, rx: 6, ry: 0.9, op: 0.5 },
+          { cx: 31, rx: 5, ry: 0.8, op: 0.4 },
+        ]
+      : [
+          { cx: 79, rx: 6.5, ry: 0.9, op: 0.5 },
+          { cx: 61, rx: 4.5, ry: 0.8, op: 0.4 },
+        ];
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 100 8"
+      preserveAspectRatio="none"
+      className="pointer-events-none absolute -top-[9px] left-3 right-3 z-20 hidden h-[12px] transition-[translate] duration-500 ease-out sm:block lg:group-hover/bento:-translate-y-1.5"
+    >
+      <path d={mass} fill="#ffffff" fillOpacity="0.95" />
+      {shadows.map((s) => (
+        <ellipse
+          key={s.cx}
+          cx={s.cx}
+          cy={7 - s.ry * 0.55}
+          rx={s.rx}
+          ry={s.ry}
+          fill="#cfe6f2"
+          opacity={s.op}
+        />
+      ))}
+    </svg>
+  );
+}
+
 export default function BeyondBento() {
   return (
     <div className={gridClass}>
       <Reveal
         index={1}
         delay={0}
-        className="min-h-[460px] sm:col-span-2 sm:min-h-[430px] lg:col-span-6 lg:col-start-1 lg:row-span-3 lg:row-start-1 lg:min-h-0"
+        className="group/bento relative min-h-[460px] sm:col-span-2 sm:min-h-[430px] lg:col-span-6 lg:col-start-1 lg:row-span-3 lg:row-start-1 lg:min-h-0"
       >
         <MagicCard
           className={`${cardMotion} ${glassInk}`}
@@ -190,6 +229,7 @@ export default function BeyondBento() {
             </ul>
           </article>
         </MagicCard>
+        <SnowCap variant="left" />
       </Reveal>
 
       <Reveal
@@ -424,7 +464,7 @@ export default function BeyondBento() {
       <Reveal
         index={6}
         delay={0.275}
-        className="min-h-[440px] sm:col-span-2 sm:min-h-[420px] lg:col-span-6 lg:col-start-1 lg:row-span-3 lg:row-start-6 lg:min-h-0"
+        className="group/bento relative min-h-[440px] sm:col-span-2 sm:min-h-[420px] lg:col-span-6 lg:col-start-1 lg:row-span-3 lg:row-start-6 lg:min-h-0"
       >
         <MagicCard
           className={`${cardMotion} ${glassLight}`}
@@ -480,6 +520,7 @@ export default function BeyondBento() {
             </ul>
           </article>
         </MagicCard>
+        <SnowCap variant="right" />
       </Reveal>
 
       <Reveal
