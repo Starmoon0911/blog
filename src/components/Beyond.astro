@@ -1,0 +1,196 @@
+---
+import BeyondBento from "@components/BeyondBento";
+---
+<section
+  id="beyond"
+  aria-labelledby="beyond-title"
+  class="beyond relative isolate -mt-6 overflow-clip rounded-t-[30px] text-[#102431] sm:-mt-9 sm:rounded-t-[44px] lg:-mt-12 lg:rounded-t-[64px]"
+>
+  <div class="beyond-orb beyond-orb--one" aria-hidden="true"></div>
+  <div class="beyond-orb beyond-orb--two" aria-hidden="true"></div>
+  <div class="beyond-orb beyond-orb--three" aria-hidden="true"></div>
+
+  <div class="relative z-[2] mx-auto w-full max-w-[1560px] px-5 pt-20 pb-20 sm:px-8 sm:pt-28 sm:pb-24 lg:px-10 lg:pt-32 lg:pb-28 xl:px-12 xl:pt-40 xl:pb-36">
+    <header class="grid gap-7 lg:grid-cols-12 lg:items-end lg:gap-8">
+      <div class="lg:col-span-7 xl:col-span-8">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-3 font-jetbrains text-[10px] font-medium tracking-[0.2em] text-[#255f79] uppercase sm:text-[11px]">
+          <span class="grid size-10 place-items-center rounded-full border border-[#16394c]/20 bg-white/35 text-[11px] text-[#12384b]">02</span>
+          <span>View 02</span>
+          <span class="hidden h-px w-16 bg-[#16394c]/20 sm:block" aria-hidden="true"></span>
+          <span class="text-[#4b6372]">Wesley Chen / Personal Notebook</span>
+        </div>
+
+        <h2
+          id="beyond-title"
+          class="beyond-heading mt-7 font-bakudai text-[clamp(3.15rem,8.4vw,9.25rem)] leading-[0.92] tracking-[-0.01em] text-[#102431] sm:mt-8 lg:mt-10"
+        >
+          <span class="block">Beyond the</span>
+          <span class="block"><span class="beyond-script">Surface</span><span class="text-[#1f6787]">.</span></span>
+        </h2>
+      </div>
+
+      <div class="beyond-lede lg:col-span-5 lg:justify-self-end lg:pb-1 xl:col-span-4">
+        <p class="max-w-[35rem] text-pretty font-inter text-[clamp(1rem,1.18vw,1.125rem)] leading-[1.68] text-[#334d5c]">
+          Student, developer, AI/ML enthusiast. The short version fits in a sentence. The
+          longer one lives in the details: what I am learning, building, and thinking about
+          when the laptop closes.
+        </p>
+        <p class="mt-4 font-imperial text-[clamp(1.9rem,2.6vw,2.6rem)] leading-none text-[#1e7398]">
+          still learning, still building
+        </p>
+      </div>
+    </header>
+
+    <div class="mt-12 sm:mt-14 lg:mt-16 xl:mt-20">
+      <BeyondBento client:visible />
+    </div>
+  </div>
+
+  <noscript>
+    <style>
+      [data-bento-reveal] {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+        translate: none !important;
+      }
+    </style>
+  </noscript>
+</section>
+
+<style>
+  .beyond {
+    background:
+      radial-gradient(115% 78% at 82% 2%, #d3eaf7 0%, rgb(211 234 247 / 0%) 56%),
+      radial-gradient(85% 70% at 4% 62%, #f3dde8 0%, rgb(243 221 232 / 0%) 58%),
+      linear-gradient(168deg, #f5fafc 0%, #e8f1f6 46%, #d9e6ef 100%);
+    view-timeline: --beyond-view block;
+  }
+
+  .beyond-orb {
+    position: absolute;
+    z-index: 0;
+    border-radius: 9999px;
+    pointer-events: none;
+  }
+
+  .beyond-orb--one {
+    top: clamp(1rem, 5vw, 5rem);
+    right: -12%;
+    width: clamp(19rem, 42vw, 42rem);
+    aspect-ratio: 1;
+    background: radial-gradient(circle at 44% 44%, rgb(148 210 239 / 72%) 0%, rgb(148 210 239 / 22%) 38%, rgb(148 210 239 / 0%) 70%);
+  }
+
+  .beyond-orb--two {
+    top: 36%;
+    left: -16%;
+    width: clamp(18rem, 38vw, 38rem);
+    aspect-ratio: 1;
+    background: radial-gradient(circle at 50% 50%, rgb(236 184 210 / 64%) 0%, rgb(236 184 210 / 18%) 40%, rgb(236 184 210 / 0%) 70%);
+  }
+
+  .beyond-orb--three {
+    right: -8%;
+    bottom: -16%;
+    width: clamp(18rem, 36vw, 36rem);
+    aspect-ratio: 1;
+    background: radial-gradient(circle at 50% 50%, rgb(137 196 225 / 54%) 0%, rgb(137 196 225 / 14%) 42%, rgb(137 196 225 / 0%) 70%);
+  }
+
+  .beyond-script {
+    display: inline-block;
+    padding-right: 0.08em;
+    font-family: "Imperial Script", cursive;
+    font-size: 1.3em;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 0.62;
+    color: #1e7398;
+    translate: 0 0.05em;
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @media (prefers-reduced-motion: no-preference) {
+      .beyond-orb--one {
+        --beyond-timeline: --beyond-view;
+        animation: beyond-orb-one linear both;
+        animation-timeline: var(--beyond-timeline);
+        will-change: transform;
+      }
+
+      .beyond-orb--two {
+        --beyond-timeline: --beyond-view;
+        animation: beyond-orb-two linear both;
+        animation-timeline: var(--beyond-timeline);
+        will-change: transform;
+      }
+
+      .beyond-orb--three {
+        --beyond-timeline: --beyond-view;
+        animation: beyond-orb-three linear both;
+        animation-timeline: var(--beyond-timeline);
+        will-change: transform;
+      }
+
+      .beyond-heading,
+      .beyond-lede {
+        --beyond-timeline: view();
+        animation: beyond-rise linear both;
+        animation-timeline: var(--beyond-timeline);
+        animation-range: entry 0% entry 62%;
+      }
+
+      .beyond-lede {
+        animation-range: entry 12% entry 78%;
+      }
+    }
+  }
+
+  @keyframes beyond-orb-one {
+    from {
+      transform: translate3d(0, 6%, 0) scale(0.94);
+    }
+    to {
+      transform: translate3d(-4%, -10%, 0) scale(1.06);
+    }
+  }
+
+  @keyframes beyond-orb-two {
+    from {
+      transform: translate3d(0, -6%, 0) scale(1.04);
+    }
+    to {
+      transform: translate3d(4%, 9%, 0) scale(0.96);
+    }
+  }
+
+  @keyframes beyond-orb-three {
+    from {
+      transform: translate3d(0, 8%, 0) scale(1);
+    }
+    to {
+      transform: translate3d(-5%, -8%, 0) scale(1.08);
+    }
+  }
+
+  @keyframes beyond-rise {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 26px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-bento-reveal] {
+      opacity: 1 !important;
+      filter: none !important;
+      transform: none !important;
+      translate: none !important;
+    }
+  }
+</style>
