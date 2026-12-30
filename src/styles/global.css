@@ -36,13 +36,6 @@
   font-display: swap;
 }
 
-/* Match the original homepage breakpoint, including exactly 767px. */
-@custom-variant home-mobile {
-  @media (max-width: 767px) {
-    @slot;
-  }
-}
-
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
